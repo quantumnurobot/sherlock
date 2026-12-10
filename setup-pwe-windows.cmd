@@ -18,13 +18,7 @@ py -3.12 -m pip install . || goto :fail
 echo [2/3] Installing the email search (holehe)...
 py -3.12 -m pip install holehe || goto :fail
 echo [3/3] Creating shortcuts on your Desktop and Start menu...
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$root='%~dp0'; $pyw=(Get-Command pyw -ErrorAction Stop).Source;" ^
-  "$sh=New-Object -ComObject WScript.Shell;" ^
-  "foreach($dir in @([Environment]::GetFolderPath('Desktop'), (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'))){" ^
-  "  $l=$sh.CreateShortcut((Join-Path $dir 'PWE Search Confident.lnk'));" ^
-  "  $l.TargetPath=$pyw; $l.Arguments='-3.12 \"'+$root+'pwe\pwe_gui.py\"'; $l.WorkingDirectory=$root;" ^
-  "  $l.Description='PWE Search Confident'; $l.Save() }" || goto :fail
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0pwe\make-shortcuts.ps1" || goto :fail
 echo.
 echo Done! Look on your Desktop for "PWE Search Confident" and double-click it.
 echo (Phone and name searches need two extra downloads: see pwe\README.md.)
