@@ -1,3 +1,11 @@
+# PWE Search Confident
+
+**PWE Search Confident** is Pakwone's copy of [Sherlock](https://github.com/sherlock-project/sherlock), the open-source tool that hunts down social media accounts by username.
+
+All credit for the original tool goes to the [Sherlock Project](https://github.com/sherlock-project) and its contributors. Sherlock is released under the [MIT License](../LICENSE), which is kept unchanged in this repository. Use it only to look up accounts you are allowed to investigate.
+
+---
+
 <p align="center">
   <br>
   <a href="https://sherlockproject.xyz/" target="_blank"><img src="images/sherlock-logo.png" alt="sherlock"/></a>
