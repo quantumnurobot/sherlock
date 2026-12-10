@@ -18,6 +18,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# pythonw.exe has no console; use the python.exe next to it for child processes.
+PY = sys.executable
+if PY.lower().endswith("pythonw.exe") and Path(PY[:-5] + ".exe").exists():
+    PY = PY[:-5] + ".exe"
 TOOLS = HERE / "tools"  # git-ignored; optional home for PhoneInfoga / SpiderFoot
 
 
@@ -32,7 +36,7 @@ def run(cmd):
 
 def module_present(name):
     return subprocess.call(
-        [sys.executable, "-c", f"import importlib.util,sys;sys.exit(0 if importlib.util.find_spec('{name}') else 1)"]
+        [PY, "-c", f"import importlib.util,sys;sys.exit(0 if importlib.util.find_spec('{name}') else 1)"]
     ) == 0
 
 
@@ -41,7 +45,7 @@ def find_holehe():
     if exe:
         return [exe]
     if module_present("holehe"):
-        return [sys.executable, "-c", "from holehe.core import main; main()"]
+        return [PY, "-c", "from holehe.core import main; main()"]
     return None
 
 
@@ -100,7 +104,7 @@ def main(argv):
             return print(USAGE) or 2
         if not module_present("sherlock_project"):
             return missing("Sherlock", "From the repo folder: py -3.12 -m pip install .")
-        return run([sys.executable, "-m", "sherlock_project", *rest])
+        return run([PY, "-m", "sherlock_project", *rest])
     if cmd == "email":
         if not rest:
             return print(USAGE) or 2
@@ -121,7 +125,7 @@ def main(argv):
             return missing("SpiderFoot", "git clone https://github.com/smicallef/spiderfoot pwe\\tools\\spiderfoot")
         listen = rest[0] if rest else "127.0.0.1:5001"
         print(f"[pwe] open http://{listen} in your browser")
-        return run([sys.executable, d / "sf.py", "-l", listen])
+        return run([PY, d / "sf.py", "-l", listen])
     print(USAGE)
     return 2
 

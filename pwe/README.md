@@ -11,7 +11,18 @@ PWE Search Confident = [Sherlock](https://github.com/sherlock-project/sherlock) 
 
 Keeping the GPL tools out of the repo means they stay under their own license and this repo stays MIT. The launcher only starts them as separate programs.
 
-## Windows setup (Python 3.12)
+## Easiest way (Windows, no typing)
+
+1. Get this folder onto your PC (`git clone` it, or on GitHub click **Code > Download ZIP** and unzip it).
+2. Open the folder and **double-click `setup-pwe-windows.cmd`**. Wait until it says "Done!".
+3. A **PWE Search Confident** icon is now on your Desktop and in the Start menu. **Double-click it** to open the window.
+4. Pick a tab (Username, Email, Phone), type what to look up, and click **Search**.
+
+Username and email searches work right after setup. Phone and name searches need the extra downloads below.
+
+---
+
+## Manual setup (Python 3.12)
 
 Run these in PowerShell from the repo folder. Everything uses `py -3.12`, since newer Pythons may fail to build dependencies.
 
